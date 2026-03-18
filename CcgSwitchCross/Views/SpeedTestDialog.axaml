@@ -1,0 +1,48 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:CcgSwitchCross.ViewModels"
+        xmlns:views="using:CcgSwitchCross.Views"
+        mc:Ignorable="d"
+        x:Class="CcgSwitchCross.Views.SpeedTestDialog"
+        Title="测速"
+        Width="550" Height="380"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+  <DockPanel>
+    <!-- Header -->
+    <DockPanel DockPanel.Dock="Top" Margin="16">
+      <Button DockPanel.Dock="Right" Content="关闭" x:Name="CloseBtn" Margin="8,0,0,0" />
+      <Button DockPanel.Dock="Right" Content="开始测速"
+              x:Name="StartTestBtn"
+              Classes="accent" />
+      <TextBlock x:Name="SpeedTestTitle" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
+    </DockPanel>
+
+    <Separator DockPanel.Dock="Top" />
+
+    <!-- Config list with results -->
+    <ListBox x:Name="ResultListBox" Margin="8">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="views:SpeedTestItem">
+          <Grid ColumnDefinitions="12,*,Auto" Margin="4,6">
+            <Ellipse Grid.Column="0" Width="8" Height="8" VerticalAlignment="Center"
+                     Fill="Gray" />
+            <StackPanel Grid.Column="1" Margin="8,0,0,0" Spacing="2">
+              <TextBlock Text="{Binding Config.Name}" FontSize="13" FontWeight="SemiBold" />
+              <TextBlock Text="{Binding Config.BaseUrl}" FontSize="10"
+                         Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                         TextTrimming="CharacterEllipsis" MaxLines="1" />
+            </StackPanel>
+            <TextBlock Grid.Column="2" Text="{Binding ResultText}"
+                       Foreground="{Binding ResultColor}"
+                       FontSize="12" FontWeight="SemiBold"
+                       VerticalAlignment="Center" Margin="8,0" />
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</Window>

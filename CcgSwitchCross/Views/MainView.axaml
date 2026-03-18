@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:CcgSwitchCross.ViewModels"
+             xmlns:views="using:CcgSwitchCross.Views"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="550"
+             x:Class="CcgSwitchCross.Views.MainView"
+             x:DataType="vm:MainViewModel">
+  <Design.DataContext>
+    <vm:MainViewModel />
+  </Design.DataContext>
+
+  <Grid ColumnDefinitions="220,*">
+    <!-- Left Sidebar -->
+    <views:ToolSidebarView Grid.Column="0" DataContext="{Binding}" />
+
+    <!-- Right Detail -->
+    <views:ToolDetailView Grid.Column="1" DataContext="{Binding}" />
+  </Grid>
+</UserControl>

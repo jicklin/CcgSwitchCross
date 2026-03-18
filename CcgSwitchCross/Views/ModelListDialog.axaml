@@ -1,0 +1,93 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:CcgSwitchCross.ViewModels"
+        xmlns:models="using:CcgSwitchCross.Models"
+        mc:Ignorable="d"
+        x:Class="CcgSwitchCross.Views.ModelListDialog"
+        x:DataType="vm:MainViewModel"
+        Title="模型列表"
+        Width="550" Height="450"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+  <DockPanel>
+    <!-- Header -->
+    <DockPanel DockPanel.Dock="Top" Margin="16">
+      <Button DockPanel.Dock="Right" Content="关闭" x:Name="CloseBtn" Margin="8,0,0,0" />
+      <Button DockPanel.Dock="Right" Content="获取"
+              x:Name="FetchBtn"
+              IsEnabled="{Binding !IsLoadingModels}"
+              Classes="accent" />
+      <ComboBox DockPanel.Dock="Right" x:Name="ConfigPicker"
+                Width="150" Margin="8,0"
+                PlaceholderText="选择配置">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="models:ApiConfig">
+            <TextBlock Text="{Binding Name}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <TextBlock x:Name="ModelTitle" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
+    </DockPanel>
+
+    <Separator DockPanel.Dock="Top" />
+
+    <!-- Search bar -->
+    <DockPanel DockPanel.Dock="Top" Margin="12,8"
+               IsVisible="{Binding AllModelList.Count}">
+      <CheckBox DockPanel.Dock="Right" Content="显示全部" x:Name="ShowAllCheck"
+                FontSize="12" Margin="8,0,0,0" />
+      <TextBox x:Name="SearchBox" Watermark="搜索模型..." FontSize="12" />
+    </DockPanel>
+
+    <!-- Summary -->
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12,4" Spacing="8"
+                IsVisible="{Binding AllModelList.Count}">
+      <TextBlock x:Name="SummaryText" FontSize="11"
+                 Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+    </StackPanel>
+
+    <Separator DockPanel.Dock="Top" IsVisible="{Binding AllModelList.Count}" />
+
+    <!-- Loading -->
+    <StackPanel IsVisible="{Binding IsLoadingModels}"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
+      <ProgressBar IsIndeterminate="True" Width="100" />
+      <TextBlock Text="获取中..." HorizontalAlignment="Center" FontSize="12"
+                 Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+    </StackPanel>
+
+    <!-- Error -->
+    <StackPanel IsVisible="{Binding ModelError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
+      <TextBlock Text="获取失败" FontSize="14" FontWeight="Bold" Foreground="Orange"
+                 HorizontalAlignment="Center" />
+      <TextBlock Text="{Binding ModelError}" FontSize="11"
+                 Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                 HorizontalAlignment="Center" TextWrapping="Wrap" MaxWidth="400" />
+    </StackPanel>
+
+    <!-- Empty state -->
+    <TextBlock x:Name="EmptyModelText" Text="选择配置并点击获取"
+               HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"
+               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+
+    <!-- Model list -->
+    <ListBox x:Name="ModelListBox" Margin="4">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="models:ModelInfo">
+          <Grid ColumnDefinitions="Auto,*,Auto" Margin="4,3">
+            <TextBlock Grid.Column="0" Text="●" FontSize="10" VerticalAlignment="Center"
+                       Margin="0,0,8,0" x:Name="ModelDot" />
+            <SelectableTextBlock Grid.Column="1" Text="{Binding Id}" FontSize="12"
+                                  FontFamily="Cascadia Code,Consolas,monospace" VerticalAlignment="Center" />
+            <Button Grid.Column="2" Content="复制" FontSize="10" Padding="6,2"
+                    x:Name="CopyBtn" Tag="{Binding Id}" />
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</Window>
